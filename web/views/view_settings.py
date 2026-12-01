@@ -7,7 +7,7 @@ from api.device_api import (
     fetch_fish_suggestion,
     save_fish_profile
 )
-from utils.i18n import tr
+from utils.i18n import tr, render_friendly_tip
 
 # Built-in Reference Library
 BUILT_IN_FISH_GUIDES = {
@@ -119,6 +119,10 @@ def render_fish_species():
         </div>
         """,
         unsafe_allow_html=True
+    )
+    render_friendly_tip(
+        "Choose the fish you are raising (like Tilapia or Bangus) and click Set as Active Species so alerts match your fish.",
+        "Piliin ang isdang inaalagaan mo (tulad ng Tilapia o Bangus) at pindutin ang Gamitin upang tama ang mga babala."
     )
 
     if "local_fish_library" not in st.session_state:
@@ -282,24 +286,37 @@ def render():
         f"""
         <div class="pearl-page-header">
             <div>
-                <h1>⚙️ System & Hardware Configuration</h1>
-                <p>Manage Automated SMS Alerts, Solar Deep-Sleep Power Cycle, Probe Offset Calibration, and Node Pairing</p>
+                <h1>⚙️ {tr('Alerts & Sensor Settings', 'Mga Babala at Setting ng Sensor')}</h1>
+                <p>{tr('Set your SMS alert phone number, sensor calibration, and update speed', 'Ilagay ang numero para sa SMS na babala at ayusin ang setting ng sensor')}</p>
             </div>
             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                 <span class="pearl-header-badge">🏡 {active_device['pond_name']}</span>
                 <span class="pearl-header-badge">📡 {active_device['device_sn']}</span>
-                <span class="pearl-header-badge">🐟 Active: {active_device.get('fish_type', 'Tilapia')}</span>
+                <span class="pearl-header-badge">🐟 {tr('Active:', 'Aktibo:')} {active_device.get('fish_type', 'Tilapia')}</span>
             </div>
         </div>
         """,
         unsafe_allow_html=True
     )
+    render_friendly_tip(
+        "Use the SMS Alerts tab to enter the phone number that should receive emergency text alerts.",
+        "Sa tab na Mga Babala sa SMS, ilagay ang numero ng cellphone na tatanggap ng emergency text alert."
+    )
 
     if st.session_state.role == "admin":
-        tabs = st.tabs(["📱 SMS Alerts", "⚖️ Calibration", "💤 Deep Sleep", "🔗 Pair Hardware"])
+        tabs = st.tabs([
+            tr("📱 SMS Alerts", "📱 Mga Babala sa SMS"),
+            tr("⚖️ Calibration", "⚖️ Pagsasaayos ng Sensor"),
+            tr("💤 Deep Sleep", "💤 Oras ng Pagbabasa"),
+            tr("🔗 Pair Hardware", "🔗 Ikonekta ang Bagong Sensor")
+        ])
         tab_sms, tab_calib, tab_sleep, tab_pair = tabs
     else:
-        tabs = st.tabs(["📱 SMS Alerts", "⚖️ Calibration", "💤 Deep Sleep"])
+        tabs = st.tabs([
+            tr("📱 SMS Alerts", "📱 Mga Babala sa SMS"),
+            tr("⚖️ Calibration", "⚖️ Pagsasaayos ng Sensor"),
+            tr("💤 Deep Sleep", "💤 Oras ng Pagbabasa")
+        ])
         tab_sms, tab_calib, tab_sleep = tabs
         tab_pair = None
 

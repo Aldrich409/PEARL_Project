@@ -886,6 +886,11 @@ class _LiveTelemetryScreenState extends State<LiveTelemetryScreen> {
       child: ListView(
         padding: const EdgeInsets.all(16.0),
         children: [
+          buildFriendlyGuideBanner(
+            context,
+            "Green means your pond water is safe. Yellow means watch closely. Red means take action right away.",
+            "Berde = Ligtas ang tubig. Dilaw = Bantayan ang palaisdaan. Pula = Kumilos agad para sa mga isda.",
+          ),
           // =========================================================
           // 0. LOCAL WEATHER & 24H ACID-RUNOFF EARLY WARNING BANNER
           // =========================================================

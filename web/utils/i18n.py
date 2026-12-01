@@ -46,3 +46,8 @@ def render_language_toggle(key_suffix: str = "main") -> None:
     if selected and selected != current:
         set_lang(selected)
         st.rerun()
+
+
+def render_friendly_tip(en_tip: str, fil_tip: str) -> None:
+    """Shows a simple, non-technical 1-line guide at the top of a page."""
+    st.info(f"💡 **{tr('Quick Guide:', 'Gabay:')}** {tr(en_tip, fil_tip)}")

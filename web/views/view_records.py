@@ -5,7 +5,7 @@ import datetime
 
 from api.telemetry_api import fetch_history_data, fetch_latest_data, fetch_iso25010_performance
 from api.device_api import fetch_devices
-from utils.i18n import tr
+from utils.i18n import tr, render_friendly_tip
 
 def calculate_risk_score(temp, ph, turb):
     score = 0
@@ -22,16 +22,20 @@ def render():
         f"""
         <div class="pearl-page-header">
             <div>
-                <h1>📂 {tr('Telemetry Records & ISO/IEC 25010 Analytics', 'Mga Talaan ng Tubig at Pagsusuri')}</h1>
-                <p>{tr('Daily Aggregated Pond Masterlist Exporter & Software Benchmarks', 'Araw-araw na talaan ng kalidad ng tubig at pag-download ng CSV')}</p>
+                <h1>📂 {tr('Daily Pond History & Reports', 'Mga Nakaraang Talaan ng Palaisdaan')}</h1>
+                <p>{tr('Look up past daily water readings by date and download a copy for your records', 'Tingnan ang mga nakaraang sukat ng tubig ayon sa petsa at mag-download ng kopya')}</p>
             </div>
             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                <span class="pearl-header-badge">📅 {tr('Daily Aggregation', 'Araw-araw na Buod')}</span>
-                <span class="pearl-header-badge">📥 {tr('CSV Masterlist Export', 'I-download bilang CSV')}</span>
+                <span class="pearl-header-badge">📅 {tr('Daily Summary', 'Araw-araw na Buod')}</span>
+                <span class="pearl-header-badge">📥 {tr('Downloadable Report', 'I-download bilang CSV')}</span>
             </div>
         </div>
         """,
         unsafe_allow_html=True
+    )
+    render_friendly_tip(
+        "Pick a Start Date and End Date below to view past daily averages, or click Download to save a spreadsheet copy.",
+        "Pumili ng Simulang Petsa at Huling Petsa sa ibaba upang makita ang mga nakaraang tala, o pindutin ang I-download."
     )
     
     if st.session_state.role == "admin":

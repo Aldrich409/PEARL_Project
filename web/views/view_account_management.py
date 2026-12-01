@@ -1,7 +1,7 @@
 import streamlit as st
 from api.auth_api import fetch_all_accounts, admin_create_account, admin_delete_account
 from api.device_api import update_device_settings
-from utils.i18n import tr
+from utils.i18n import tr, render_friendly_tip
 
 try:
     from api.auth_api import admin_update_password
@@ -26,6 +26,10 @@ def render():
         </div>
         """,
         unsafe_allow_html=True
+    )
+    render_friendly_tip(
+        "Update your password, pond size, number of fish, or alert phone number here.",
+        "Maaari mong baguhin dito ang iyong password, sukat ng palaisdaan, bilang ng isda, o numero ng cellphone."
     )
 
     # ==========================================

@@ -20,7 +20,7 @@ from api.telemetry_api import (
     _save_offline_cache,
 )
 from api.device_api import fetch_devices
-from utils.i18n import tr
+from utils.i18n import tr, render_friendly_tip
 
 # =========================================================
 # HELPER FUNCTIONS
@@ -648,8 +648,8 @@ def render():
         f"""
         <div class="pearl-page-header">
             <div>
-                <h1>📡 {tr('Live Telemetry Command Center', 'Kasalukuyang Pagsubaybay ng Tubig')}</h1>
-                <p>{tr('Real-Time Pond Water Monitoring & Diagnostics • IoT Stream', 'Kasalukuyang Sukat at Pagsusuri ng Tubig sa Palaisdaan')}</p>
+                <h1>📡 {tr('Live Pond Status', 'Kasalukuyang Kalagayan ng Palaisdaan')}</h1>
+                <p>{tr('Easy real-time check of your pond water temperature, pH, depth, and clarity', 'Madaling pagsusuri ng init, pH, lalim, at linaw ng tubig sa palaisdaan')}</p>
             </div>
             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                 <span class="pearl-header-badge">🏡 {pond_name}</span>
@@ -659,6 +659,10 @@ def render():
         </div>
         """,
         unsafe_allow_html=True
+    )
+    render_friendly_tip(
+        "Green means your pond water is safe. Yellow means watch closely. Red means take action right away.",
+        "Berde = Ligtas ang tubig. Dilaw = Bantayan ang palaisdaan. Pula = Kumilos agad para sa mga isda."
     )
 
     weather = fetch_current_weather()

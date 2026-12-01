@@ -80,7 +80,14 @@ class _ForecastScreenState extends State<ForecastScreen> {
   Widget build(BuildContext context) {
     if (_isLoading) return const Center(child: CircularProgressIndicator());
     if (widget.activeDeviceSn == null) {
-      return const Center(child: Text("Please select a device node from the sidebar."));
+      final isAdmin = (widget.userData['role'] ?? 'farmer').toString().toLowerCase() == 'admin';
+      return Center(
+        child: Text(
+          isAdmin
+              ? tr("Please select a monitoring node from the top right.", "Pumili ng sensor sa itaas na kanan.")
+              : tr("No pond node assigned to your account.", "Walang nakatalagang sensor sa iyong account."),
+        ),
+      );
     }
 
     final isDark = Theme.of(context).brightness == Brightness.dark;
@@ -91,6 +98,11 @@ class _ForecastScreenState extends State<ForecastScreen> {
       child: ListView(
         padding: const EdgeInsets.all(16.0),
         children: [
+          buildFriendlyGuideBanner(
+            context,
+            "Check the 7-day forecast below for simple daily advice—such as when to reduce feeding or prepare for rain.",
+            "Tingnan ang hula sa susunod na 7 araw para sa payo tulad ng pagbawas ng pakain o paghahanda sa ulan.",
+          ),
           // HEADER
           Text("🤖 ${tr('Breeding Forecast', 'Hula sa Pagpaparami')}", style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
           Text(

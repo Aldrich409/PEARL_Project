@@ -4,7 +4,7 @@ import plotly.express as px
 
 from api.device_api import fetch_devices
 from api.telemetry_api import fetch_latest_data
-from utils.i18n import tr
+from utils.i18n import tr, render_friendly_tip
 
 def calculate_risk_score(temp, ph, turb, dev=None):
     """Calculates the environmental risk score using the device's dynamic fish thresholds."""
@@ -48,6 +48,10 @@ def render():
         </div>
         """,
         unsafe_allow_html=True
+    )
+    render_friendly_tip(
+        "See all ponds at a glance. Look for red or orange alerts to know which pond needs help first.",
+        "Tingnan ang lahat ng palaisdaan sa isang tingin. Unahin ang mga may pulang o kahel na babala."
     )
 
     devices = fetch_devices(st.session_state.get("user_id", 1), st.session_state.get("role", "admin"))

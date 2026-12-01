@@ -6,7 +6,7 @@ import requests
 
 from api.forecast_api import fetch_ai_forecast
 from api.telemetry_api import fetch_history_data
-from utils.i18n import tr
+from utils.i18n import tr, render_friendly_tip
 
 def fetch_7_day_weather():
     lat, lon = 14.5264, 121.1558 
@@ -26,16 +26,20 @@ def render():
         f"""
         <div class="pearl-page-header">
             <div>
-                <h1>🤖 {tr('AI Breeding & Water Quality Forecast', 'Hula ng AI sa Pagpaparami at Kalidad ng Tubig')}</h1>
-                <p>{tr('Analyze past trends and forecast the next 7 days • Meta Prophet Engine', 'Suriin ang nakaraang datos at asahan ang susunod na 7 araw')}</p>
+                <h1>🤖 {tr('7-Day Pond & Breeding Outlook', '7-Araw na Gabay sa Palaisdaan')}</h1>
+                <p>{tr('See what your pond water will look like in the next 7 days and how to prepare', 'Alamin ang inaasahang lagay ng tubig at panahon sa susunod na 7 araw')}</p>
             </div>
             <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                <span class="pearl-header-badge">📡 {tr('Node:', 'Sensor:')} {active_device or 'None'}</span>
-                <span class="pearl-header-badge">🔮 {tr('Horizon: 7 Days', 'Saklaw: 7 Araw')}</span>
+                <span class="pearl-header-badge">📡 {tr('Pond:', 'Palaisdaan:')} {active_device or 'None'}</span>
+                <span class="pearl-header-badge">🔮 {tr('Next 7 Days', 'Susunod na 7 Araw')}</span>
             </div>
         </div>
         """,
         unsafe_allow_html=True
+    )
+    render_friendly_tip(
+        "Check the 7-day cards below for simple daily advice—such as when to reduce feeding or prepare for rain.",
+        "Tingnan ang mga card sa ibaba para sa araw-araw na payo—tulad ng pagbawas ng pakain o paghahanda sa ulan."
     )
 
     if not active_device:

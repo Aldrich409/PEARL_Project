@@ -127,7 +127,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final role = widget.userData['role'] ?? 'farmer';
+    final role = (widget.userData['role'] ?? 'farmer').toString();
+    final isAdmin = role.toLowerCase() == 'admin';
     final username = widget.userData['username'] ?? 'User';
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final primaryColor = Theme.of(context).primaryColor;
@@ -151,7 +152,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             onPressed: toggleAppTheme,
           ),
           // 🚀 ADMIN ONLY: Active Node Selector Dropdown
-          if (role == 'admin' && _devices.isNotEmpty)
+          if (isAdmin && _devices.isNotEmpty)
             PopupMenuButton<String>(
               icon: const Icon(Icons.sensors),
               tooltip: 'Select Active Node',
@@ -227,7 +228,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 Navigator.pop(context);
               },
             ),
-            if (role == 'admin')
+            if (isAdmin)
               ListTile(
                 leading: const Icon(Icons.public),
                 title: Text(tr('Network Overview', 'Lahat ng Palaisdaan')),
@@ -271,20 +272,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 _selectPage('System Settings');
                 Navigator.pop(context);
               },
-            ),
-            SwitchListTile(
-              secondary: Icon(Icons.translate, color: primaryColor),
-              title: Text(isFilipino ? 'Wika: Filipino' : 'Language: English'),
-              value: isFilipino,
-              activeThumbColor: primaryColor,
-              onChanged: (val) => setAppLanguage(val ? 'fil' : 'en'),
-            ),
-            SwitchListTile(
-              secondary: Icon(isDark ? Icons.dark_mode : Icons.light_mode, color: primaryColor),
-              title: Text(isDark ? tr('Dark Mode', 'Madilim na Tema') : tr('Light Mode', 'Maliwanag na Tema')),
-              value: isDark,
-              activeThumbColor: primaryColor,
-              onChanged: (val) => setAppTheme(val),
             ),
             ListTile(
               leading: const Icon(Icons.logout, color: Colors.redAccent),
