@@ -49,8 +49,13 @@ class _NetworkOverviewScreenState extends State<NetworkOverviewScreen> {
       _dangerCount = 0;
       _offlineCount = 0;
 
-      for (var dev in devices) {
-        final latest = await ApiService.getLatestTelemetry(dev['device_sn']);
+      final latestReadings = await Future.wait(
+        devices.map((dev) => ApiService.getLatestTelemetry(dev['device_sn'])),
+      );
+
+      for (int i = 0; i < devices.length; i++) {
+        final dev = devices[i];
+        final latest = latestReadings[i];
         
         _totalFish += (dev['fish_count'] as num?)?.toInt() ?? 0;
         

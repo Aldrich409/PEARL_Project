@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import '../main.dart';
 import '../services/api_service.dart';
+import '../services/app_language.dart';
 import 'dashboard_screen.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -36,9 +38,12 @@ class _LoginScreenState extends State<LoginScreen> {
       );
     } else if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Invalid credentials or backend unreachable.'),
-          backgroundColor: Color(0xFFEF4444),
+        SnackBar(
+          content: Text(tr(
+            'Invalid credentials or backend unreachable.',
+            'Mali ang username/password o hindi maabot ang server.',
+          )),
+          backgroundColor: const Color(0xFFEF4444),
         ),
       );
     }
@@ -58,8 +63,35 @@ class _LoginScreenState extends State<LoginScreen> {
 
     return Scaffold(
       body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
+        child: Stack(
+          children: [
+            Positioned(
+              top: 8,
+              right: 12,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  TextButton.icon(
+                    onPressed: toggleAppLanguage,
+                    icon: const Icon(Icons.translate, size: 18, color: primaryBlue),
+                    label: Text(
+                      isFilipino ? 'FIL' : 'EN',
+                      style: const TextStyle(fontWeight: FontWeight.bold, color: primaryBlue),
+                    ),
+                  ),
+                  IconButton(
+                    icon: Icon(
+                      isDark ? Icons.light_mode : Icons.dark_mode,
+                      color: primaryBlue,
+                    ),
+                    tooltip: isDark ? 'Switch to Light Mode' : 'Switch to Dark Mode',
+                    onPressed: toggleAppTheme,
+                  ),
+                ],
+              ),
+            ),
+            Center(
+              child: SingleChildScrollView(
             padding: const EdgeInsets.symmetric(horizontal: 24.0),
             child: Form(
               key: _formKey,
@@ -192,9 +224,9 @@ class _LoginScreenState extends State<LoginScreen> {
                                     strokeWidth: 2,
                                   ),
                                 )
-                              : const Text(
-                                  'Login to Dashboard',
-                                  style: TextStyle(fontWeight: FontWeight.bold),
+                              : Text(
+                                  tr('Login to Dashboard', 'Pumasok sa Dashboard'),
+                                  style: const TextStyle(fontWeight: FontWeight.bold),
                                 ),
                         ),
                       ],
@@ -205,7 +237,9 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
           ),
         ),
-      ),
-    );
+      ],
+    ),
+  ),
+);
   }
 }

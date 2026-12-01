@@ -4,8 +4,14 @@ import '../services/api_service.dart';
 class SettingsScreen extends StatefulWidget {
   final Map<String, dynamic> userData;
   final String? activeDeviceSn;
+  final bool fishOnlyMode;
 
-  const SettingsScreen({super.key, required this.userData, this.activeDeviceSn});
+  const SettingsScreen({
+    super.key,
+    required this.userData,
+    this.activeDeviceSn,
+    this.fishOnlyMode = false,
+  });
 
   @override
   State<SettingsScreen> createState() => _SettingsScreenState();
@@ -280,8 +286,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
     if (_isLoading) return const Center(child: CircularProgressIndicator());
     if (_device == null) return const Center(child: Text("No pond node selected."));
 
+    if (widget.fishOnlyMode) {
+      return _buildFishTab();
+    }
+
     return DefaultTabController(
-      length: isAdmin ? 5 : 4,
+      length: isAdmin ? 4 : 3,
       child: Column(
         children: [
           TabBar(
@@ -290,21 +300,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
             unselectedLabelColor: Colors.grey,
             indicatorColor: const Color(0xFF0284C7),
             tabs: [
-              const Tab(icon: Icon(Icons.pets), text: "Fish & Thresholds"),
-              if (isAdmin) const Tab(icon: Icon(Icons.link), text: "Pair Node"),
               const Tab(icon: Icon(Icons.sms), text: "SMS Alerts"),
-              const Tab(icon: Icon(Icons.bedtime), text: "Deep Sleep"),
               const Tab(icon: Icon(Icons.tune), text: "Calibration"),
+              const Tab(icon: Icon(Icons.bedtime), text: "Deep Sleep"),
+              if (isAdmin) const Tab(icon: Icon(Icons.link), text: "Pair Node"),
             ],
           ),
           Expanded(
             child: TabBarView(
               children: [
-                _buildFishTab(),
-                if (isAdmin) _buildPairTab(),
                 _buildSmsTab(),
-                _buildSleepTab(),
                 _buildCalibrationTab(),
+                _buildSleepTab(),
+                if (isAdmin) _buildPairTab(),
               ],
             ),
           ),

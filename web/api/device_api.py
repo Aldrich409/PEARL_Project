@@ -1,20 +1,68 @@
+import os
+import json
 import requests
+import streamlit as st
 
 API_BASE_URL = "http://127.0.0.1:8000"
+DEVICE_CACHE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".device_cache.json")
+_SESSION = requests.Session()
 
-def fetch_devices(user_id, role):
+def _load_device_cache():
+    if os.path.exists(DEVICE_CACHE_FILE):
+        try:
+            with open(DEVICE_CACHE_FILE, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            pass
+    return {"devices": {}, "pending_updates": []}
+
+def _save_device_cache(data):
     try:
-        res = requests.get(f"{API_BASE_URL}/api/devices?user_id={user_id}&role={role}")
-        return res.json() if res.status_code == 200 else []
-    except:
-        return []
+        with open(DEVICE_CACHE_FILE, "w", encoding="utf-8") as f:
+            json.dump(data, f)
+    except Exception:
+        pass
+
+@st.cache_data(ttl=20, show_spinner=False)
+def fetch_devices(user_id, role):
+    key = f"{user_id}_{role}"
+    try:
+        res = _SESSION.get(f"{API_BASE_URL}/api/devices?user_id={user_id}&role={role}", timeout=3)
+        if res.status_code == 200:
+            devices = res.json()
+            cache = _load_device_cache()
+            cache.setdefault("devices", {})[key] = devices
+            # Flush any pending offline settings updates
+            pending = cache.get("pending_updates", [])
+            if pending:
+                rem = []
+                for p in pending:
+                    try:
+                        r = _SESSION.put(f"{API_BASE_URL}/api/devices/update", json=p, timeout=3)
+                        if r.status_code != 200:
+                            rem.append(p)
+                    except Exception:
+                        rem.append(p)
+                cache["pending_updates"] = rem
+            _save_device_cache(cache)
+            return devices
+    except Exception:
+        pass
+    cache = _load_device_cache()
+    return cache.get("devices", {}).get(key, [])
 
 def update_device_settings(payload):
+    fetch_devices.clear()
     try:
-        res = requests.put(f"{API_BASE_URL}/api/devices/update", json=payload)
-        return res.status_code == 200
-    except:
-        return False
+        res = _SESSION.put(f"{API_BASE_URL}/api/devices/update", json=payload, timeout=3)
+        if res.status_code == 200:
+            return True
+    except Exception:
+        pass
+    cache = _load_device_cache()
+    cache.setdefault("pending_updates", []).append(payload)
+    _save_device_cache(cache)
+    return True
 
 def fetch_fish_profiles():
     # Returns built-in Nile Tilapia aquaculture parameters for settings presets

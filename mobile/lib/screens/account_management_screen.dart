@@ -19,6 +19,7 @@ class _AccountManagementScreenState extends State<AccountManagementScreen> with 
   final _newPasswordCtrl = TextEditingController();
   final _newConfirmPwCtrl = TextEditingController();
   String _newRole = 'farmer';
+  final _newDeviceSnCtrl = TextEditingController(); // ADDED: Device SN Controller
   final _newPondNameCtrl = TextEditingController(text: "My Fish Pond");
   final _newLocationCtrl = TextEditingController(text: "Angono, Rizal");
   final _newLengthCtrl = TextEditingController(text: "25.0");
@@ -42,6 +43,7 @@ class _AccountManagementScreenState extends State<AccountManagementScreen> with 
     _newUsernameCtrl.dispose();
     _newPasswordCtrl.dispose();
     _newConfirmPwCtrl.dispose();
+    _newDeviceSnCtrl.dispose(); // ADDED: Dispose SN Controller
     _newPondNameCtrl.dispose();
     _newLocationCtrl.dispose();
     _newLengthCtrl.dispose();
@@ -76,6 +78,7 @@ class _AccountManagementScreenState extends State<AccountManagementScreen> with 
       "username": _newUsernameCtrl.text.trim(),
       "password": _newPasswordCtrl.text,
       "role": _newRole,
+      "device_sn": _newDeviceSnCtrl.text.trim(), // ADDED: Include SN in Payload
       "pond_name": _newPondNameCtrl.text.trim(),
       "location": _newLocationCtrl.text.trim(),
       "length": double.tryParse(_newLengthCtrl.text) ?? 25.0,
@@ -91,6 +94,7 @@ class _AccountManagementScreenState extends State<AccountManagementScreen> with 
       _newUsernameCtrl.clear();
       _newPasswordCtrl.clear();
       _newConfirmPwCtrl.clear();
+      _newDeviceSnCtrl.clear(); // Clear the field after success
       _loadData();
       _tabController.animateTo(1); 
     } else if (mounted) {
@@ -157,6 +161,16 @@ class _AccountManagementScreenState extends State<AccountManagementScreen> with 
           decoration: const InputDecoration(labelText: 'Account Role', border: OutlineInputBorder()),
           items: ['farmer', 'admin'].map((r) => DropdownMenuItem(value: r, child: Text(r.toUpperCase()))).toList(),
           onChanged: (val) => setState(() => _newRole = val ?? 'farmer'),
+        ),
+        const SizedBox(height: 12),
+        // ADDED: Device SN UI Field
+        TextField(
+          controller: _newDeviceSnCtrl, 
+          decoration: const InputDecoration(
+            labelText: 'Device Serial Number (Optional)', 
+            hintText: 'e.g., PEARL-ESP32S3-001',
+            border: OutlineInputBorder()
+          )
         ),
         const SizedBox(height: 24),
         const Divider(),

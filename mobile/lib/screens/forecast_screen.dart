@@ -3,6 +3,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 import '../services/api_service.dart';
+import '../services/app_language.dart';
 
 class ForecastScreen extends StatefulWidget {
   final Map<String, dynamic> userData;
@@ -91,21 +92,21 @@ class _ForecastScreenState extends State<ForecastScreen> {
         padding: const EdgeInsets.all(16.0),
         children: [
           // HEADER
-          const Text("🤖 Breeding Forecast", style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
-          const Text(
-            "Suriin ang nakaraang 1 buwan at asahan ang susunod na 7 araw",
-            style: TextStyle(fontSize: 12, color: Colors.grey),
+          Text("🤖 ${tr('Breeding Forecast', 'Hula sa Pagpaparami')}", style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+          Text(
+            tr("Analyze past trends and predict the next 7 days", "Suriin ang nakaraang datos at asahan ang susunod na 7 araw"),
+            style: const TextStyle(fontSize: 12, color: Colors.grey),
           ),
           const SizedBox(height: 24),
 
           // 1. PAST 30 DAYS CHART
-          Text("📊 Past 30 Days", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: primaryColor)),
+          Text("📊 ${tr('Past 30 Days', 'Nakaraang 30 Araw')}", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: primaryColor)),
           const SizedBox(height: 12),
           _buildHistoricalChart(isDark),
           const SizedBox(height: 24),
 
           // 2. FORECAST 7 DAYS CHART
-          Text("🔮 Forecast Next 7 Days", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: primaryColor)),
+          Text("🔮 ${tr('Forecast Next 7 Days', 'Hula sa Susunod na 7 Araw')}", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: primaryColor)),
           const SizedBox(height: 12),
           _buildForecastChart(isDark),
           const SizedBox(height: 24),
@@ -114,8 +115,8 @@ class _ForecastScreenState extends State<ForecastScreen> {
           // 3. WEATHER INTEGRATION
           if (_weatherDaily != null && _weatherDaily!['time'] != null) ...[
             const SizedBox(height: 12),
-            Text("🌤️ 7-Day Weather & Rain", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: primaryColor)),
-            const Text("External weather directly impacts pond water.", style: TextStyle(fontSize: 12, color: Colors.grey)),
+            Text("🌤️ ${tr('7-Day Weather & Rain', '7-Araw na Panahon at Ulan')}", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: primaryColor)),
+            Text(tr("External weather directly impacts pond water.", "Nakakaapekto ang panahon sa tubig ng palaisdaan."), style: const TextStyle(fontSize: 12, color: Colors.grey)),
             const SizedBox(height: 12),
             _buildWeatherTempChart(isDark),
             const SizedBox(height: 16),

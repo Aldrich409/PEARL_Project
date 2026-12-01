@@ -1,79 +1,265 @@
-/* 🛑 HIDE THE SIDEBAR CLOSE BUTTON TO PREVENT HIDING */
+/* =========================================================
+   P.E.A.R.L. ENTERPRISE AQUACULTURE UI/UX DESIGN SYSTEM
+   (100% Compatible with Native Streamlit Dark & Light Mode)
+   ========================================================= */
+
+/* 1. HIDE ONLY DEPLOY BUTTON — KEEP STREAMLIT THEME MENU ACCESSIBLE */
 [data-testid="stSidebarCollapseButton"] {
     display: none !important;
 }
-
-/* SIDEBAR TOGGLE */
-[data-testid="collapsedControl"] {
-    background-color: #0284C7 !important; 
-    border-radius: 50% !important;
-    margin-top: 10px !important;
-    margin-left: 10px !important;
-    box-shadow: 0px 4px 10px rgba(2, 132, 199, 0.4) !important;
-    z-index: 999999 !important;
-}
-[data-testid="collapsedControl"] svg {
-    fill: #FFFFFF !important; 
-}
-
-/* MAIN CONTENT TOP PADDING REMOVAL */
-.block-container {
-    padding-top: 1.5rem !important;
-    padding-bottom: 1rem !important;
+.stAppDeployButton, .stDeployButton {
+    display: none !important;
 }
 header[data-testid="stHeader"] {
     background: transparent !important;
-    height: 0px !important;
 }
 
-/* METRIC CARDS */
-div[data-testid="stMetric"] {
-    background-color: rgba(14, 165, 233, 0.05) !important;
-    border: 1px solid rgba(14, 165, 233, 0.2) !important;
-    border-radius: 10px !important;
-    padding: 15px !important;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05) !important;
-    transition: transform 0.2s ease, border-color 0.2s ease !important;
-}
-div[data-testid="stMetric"]:hover { 
-    transform: translateY(-2px); 
-    border-color: rgba(14, 165, 233, 0.6) !important;
-}
-div[data-testid="stMetricLabel"] > label {
-    font-weight: 700 !important;
-    font-size: 0.75rem !important; 
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+/* 2. GLOBAL APP LAYOUT SPACING (NO BACKGROUND OVERRIDE SO DARK MODE WORKS NATIVELY) */
+.block-container {
+    padding-top: 2.2rem !important;
+    padding-bottom: 2.5rem !important;
+    max-width: 1440px !important;
 }
 
-/* CONTAINER BORDERS */
-[data-testid="stVerticalBlockBorderWrapper"] {
-    border: 1px solid rgba(14, 165, 233, 0.2) !important;
-    border-radius: 12px !important;
-    background-color: rgba(14, 165, 233, 0.01) !important;
-}
-
-/* UNIVERSAL SUBTEXT STYLING */
-.tagalog-subtext {
-    color: #0EA5E9 !important;
-    font-size: 13px !important; 
-    font-style: italic !important;
-    margin-top: -10px !important; 
-    margin-bottom: 15px !important;
-}
-
-/* HIDE DEFAULT STREAMLIT TOOLBAR */
-.stAppDeployButton, .stDeployButton { display: none !important; }
-
-/* AGGRESSIVE SIDEBAR PADDING REMOVAL */
+/* 3. SIDEBAR STYLING (ADAPTIVE TO NATIVE DARK & LIGHT MODE) */
 [data-testid="stSidebar"] {
-    border-right: 1px solid rgba(14, 165, 233, 0.2) !important;
+    border-right: 1px solid rgba(14, 165, 233, 0.22) !important;
 }
 [data-testid="stSidebarUserContent"] {
-    padding-top: 0px !important; 
+    padding-top: 0.75rem !important;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
 }
 [data-testid="stSidebarHeader"] {
     padding: 0px !important;
-    height: 0px !important;
-    min-height: 0px !important;
+    height: 0.5rem !important;
+    min-height: 0.5rem !important;
+}
+[data-testid="collapsedControl"] {
+    background-color: #0284C7 !important;
+    border-radius: 50% !important;
+    margin-top: 10px !important;
+    margin-left: 10px !important;
+    box-shadow: 0px 4px 12px rgba(2, 132, 199, 0.35) !important;
+    z-index: 999999 !important;
+}
+[data-testid="collapsedControl"] svg {
+    fill: #FFFFFF !important;
+}
+
+/* 4. KPI METRIC CARDS (TRANSLUCENT CYAN TINT — WORKS IN BOTH DARK & LIGHT MODE) */
+div[data-testid="stMetric"] {
+    background-color: rgba(14, 165, 233, 0.06) !important;
+    border: 1px solid rgba(14, 165, 233, 0.25) !important;
+    border-top: 3px solid #0EA5E9 !important;
+    border-radius: 12px !important;
+    padding: 16px 18px !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease !important;
+}
+div[data-testid="stMetric"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(14, 165, 233, 0.18) !important;
+    border-color: rgba(14, 165, 233, 0.65) !important;
+    border-top-color: #38BDF8 !important;
+}
+div[data-testid="stMetricLabel"] > label {
+    font-weight: 700 !important;
+    font-size: 0.78rem !important;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--text-color) !important;
+    opacity: 0.88 !important;
+}
+div[data-testid="stMetricValue"] {
+    font-weight: 800 !important;
+    color: var(--text-color) !important;
+}
+
+/* 5. BORDERED CARD CONTAINERS */
+[data-testid="stVerticalBlockBorderWrapper"] {
+    border: 1px solid rgba(14, 165, 233, 0.24) !important;
+    border-radius: 14px !important;
+    background-color: rgba(14, 165, 233, 0.025) !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06) !important;
+    padding: 1rem !important;
+}
+
+/* 6. MODERN PILL TABS */
+div[data-baseweb="tab-list"] {
+    gap: 8px !important;
+    background-color: rgba(14, 165, 233, 0.08) !important;
+    padding: 6px !important;
+    border-radius: 12px !important;
+    border: 1px solid rgba(14, 165, 233, 0.24) !important;
+    margin-bottom: 12px !important;
+}
+button[data-baseweb="tab"] {
+    border-radius: 8px !important;
+    padding: 8px 16px !important;
+    font-weight: 600 !important;
+    font-size: 13.5px !important;
+    color: var(--text-color) !important;
+    border: none !important;
+    background: transparent !important;
+    transition: all 0.15s ease !important;
+}
+button[data-baseweb="tab"] p {
+    color: var(--text-color) !important;
+    font-weight: 600 !important;
+}
+button[data-baseweb="tab"][aria-selected="true"] {
+    background: linear-gradient(135deg, #0284C7 0%, #0EA5E9 100%) !important;
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+    box-shadow: 0 2px 8px rgba(2, 132, 199, 0.35) !important;
+}
+button[data-baseweb="tab"][aria-selected="true"] p {
+    color: #FFFFFF !important;
+    font-weight: 700 !important;
+}
+div[data-baseweb="tab-highlight"] {
+    display: none !important;
+}
+
+/* 7. EXPANDERS */
+[data-testid="stExpander"] {
+    border: 1px solid rgba(14, 165, 233, 0.24) !important;
+    border-radius: 12px !important;
+    background-color: rgba(14, 165, 233, 0.03) !important;
+    overflow: hidden !important;
+}
+[data-testid="stExpander"] details summary {
+    background-color: rgba(14, 165, 233, 0.07) !important;
+    padding: 12px 16px !important;
+    font-weight: 600 !important;
+}
+
+/* 8. BUTTONS */
+.stButton > button[kind="primary"],
+div[data-testid="stFormSubmitButton"] > button[kind="primary"] {
+    background: linear-gradient(135deg, #0284C7 0%, #0EA5E9 100%) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 10px !important;
+    font-weight: 700 !important;
+    padding: 0.55rem 1.2rem !important;
+    box-shadow: 0 3px 10px rgba(2, 132, 199, 0.25) !important;
+    transition: all 0.18s ease !important;
+}
+.stButton > button[kind="primary"]:hover,
+div[data-testid="stFormSubmitButton"] > button[kind="primary"]:hover {
+    background: linear-gradient(135deg, #0369A1 0%, #0284C7 100%) !important;
+    box-shadow: 0 6px 16px rgba(2, 132, 199, 0.35) !important;
+    transform: translateY(-1px);
+}
+
+/* 9. REUSABLE PAGE HEADER BANNER & SUBTEXT */
+.pearl-page-header {
+    background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 60%, #0284C7 100%);
+    color: #FFFFFF;
+    padding: 22px 28px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.pearl-page-header h1 {
+    color: #FFFFFF !important;
+    font-size: 26px !important;
+    font-weight: 800 !important;
+    margin: 0 0 4px 0 !important;
+    padding: 0 !important;
+    line-height: 1.2 !important;
+}
+.pearl-page-header p {
+    color: #BAE6FD !important;
+    font-size: 13.5px !important;
+    margin: 0 !important;
+    font-style: italic;
+}
+.pearl-header-badge {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(8px);
+    color: #F8FAFC;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+
+.pearl-section-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text-color);
+    margin: 6px 0 4px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.pearl-section-subtitle {
+    font-size: 13px;
+    color: #38BDF8;
+    opacity: 0.9;
+    margin-bottom: 14px;
+}
+
+.pearl-topbar {
+    background: rgba(14, 165, 233, 0.06);
+    border: 1px solid rgba(14, 165, 233, 0.25);
+    padding: 10px 20px;
+    border-radius: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.pearl-spec-box {
+    background: rgba(14, 165, 233, 0.06);
+    border: 1px solid rgba(14, 165, 233, 0.25);
+    border-radius: 10px;
+    padding: 12px 10px;
+    text-align: center;
+    height: 100%;
+    transition: transform 0.18s ease, border-color 0.18s ease;
+}
+.pearl-spec-box:hover {
+    transform: translateY(-2px);
+    border-color: #38BDF8;
+}
+.pearl-spec-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #38BDF8;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+.pearl-spec-value {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--text-color);
+}
+
+.tagalog-subtext {
+    color: #38BDF8 !important;
+    font-size: 13px !important;
+    font-style: italic !important;
+    margin-top: -8px !important;
+    margin-bottom: 16px !important;
+}
+
+/* 10. DATAFRAMES */
+[data-testid="stDataFrame"] {
+    border-radius: 10px !important;
+    overflow: hidden !important;
+    border: 1px solid rgba(14, 165, 233, 0.24) !important;
 }

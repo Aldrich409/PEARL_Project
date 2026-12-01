@@ -32,7 +32,9 @@ class ApiService {
 
   static Future<void> logout() async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.clear();
+    await prefs.remove('user_id');
+    await prefs.remove('username');
+    await prefs.remove('role');
   }
 
   // --- ACCOUNT MANAGEMENT ---
@@ -180,10 +182,36 @@ class ApiService {
   }
 
   static Future<dynamic> getCurrentWeather() async {
-    final url = Uri.parse('https://api.open-meteo.com/v1/forecast?latitude=14.5264&longitude=121.1558&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=Asia%2FManila');
+    final url = Uri.parse(
+      'https://api.open-meteo.com/v1/forecast?latitude=14.5264&longitude=121.1558&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m,precipitation&hourly=precipitation_probability,precipitation&forecast_days=2&timezone=Asia%2FManila',
+    );
     try {
       final res = await http.get(url);
-      if (res.statusCode == 200) return jsonDecode(res.body)['current'];
+      if (res.statusCode == 200) {
+        final decoded = jsonDecode(res.body) as Map<String, dynamic>;
+        final current = Map<String, dynamic>.from(decoded['current'] ?? {});
+        final hourly = decoded['hourly'] as Map<String, dynamic>?;
+        if (hourly != null) {
+          final probs = (hourly['precipitation_probability'] as List<dynamic>? ?? []);
+          final precips = (hourly['precipitation'] as List<dynamic>? ?? []);
+          final nowHour = DateTime.now().hour;
+          final endIdx = (nowHour + 24) < probs.length ? (nowHour + 24) : probs.length;
+          double rainSum = 0.0;
+          int maxProb = 0;
+          for (int i = nowHour; i < endIdx; i++) {
+            if (i < precips.length && precips[i] != null) {
+              rainSum += (precips[i] as num).toDouble();
+            }
+            if (i < probs.length && probs[i] != null) {
+              final p = (probs[i] as num).toInt();
+              if (p > maxProb) maxProb = p;
+            }
+          }
+          current['rain_24h_mm'] = double.parse(rainSum.toStringAsFixed(1));
+          current['max_rain_prob'] = maxProb;
+        }
+        return current;
+      }
     } catch (e) {
       debugPrint('Error fetching current weather: $e');
     }
